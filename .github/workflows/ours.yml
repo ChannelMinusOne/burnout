@@ -1,4 +1,4 @@
-# The net of the post, seed 1, once more: no π, 100 million digits of π, and what came after. Three jobs, one for each core.
+# The net at the top of the README, seed 1, once more: 100 million digits of π and what came after. Next to it a new net and one that reads random digits.
 name: our net
 on: workflow_dispatch
 permissions:

@@ -128,11 +128,13 @@ python net.py counting.npy new.npz --n 10000000
 python net.py counting.npy cured.npz --n 10000000 --start burnt-out.npz --reset 26
 ```
 
-Only numpy is needed. 100 million digits take a few hours on one core. [`fast`](fast) has the same net in C. It gives the same guesses, digit for digit, and the longest runs were made with it.
+Only numpy is needed. 100 million digits take a few hours on one core. [`fast`](fast) has the same net in C. It gives the same guesses, digit for digit, and all the runs with twenty nets were made with it. The [workflows](.github/workflows) run them on GitHub, where public repositories get the machines for free.
 
-- [results](results): share guessed right and neurons firing per digit, for every run
+- [results](results): the tables behind this page. `twenty-nets.csv` is made by `fast/table.py`, the others by `fast/after.py`, the charts by `fast/chart.py`
+- [Raw files](https://github.com/ChannelMinusOne/burnout/releases/tag/raw) of all the runs on GitHub: how many of each 1,000 digits were right, and how often each neuron fired
+- [Our net once more](https://github.com/ChannelMinusOne/burnout/actions/runs/51900622079), on one of GitHub's machines. The log has the 52, the 41 and every percentage in the first table. It takes a minute and a half there
 - [data](data): the burnt-out net's weights and the first ten million digits of π, as the page reads them
-- [PROTOCOL.md](PROTOCOL.md): what we expected before the last runs
+- [PROTOCOL.md](PROTOCOL.md): what we expected before the runs, and how it came out
 - `net.js` is the same net in JavaScript, `net.wat` the same loops in WebAssembly. On the first 200,000 digits of the easy number both got exactly as many right in every block of 1,000 as the numpy version. On π the rounding makes a difference: in 77 and 79 of 200 blocks the score was off, by at most 4 in 1,000.
 
 ## What this doesn't show
