@@ -5,8 +5,9 @@ const NAME = { pi: "π", counting: "counting", random: "random" };
 const COLOR = { pi: "#8a949e", counting: "#f5c542", random: "#5b8def" };
 const BUCKET = 20000; // digits per point on the life line
 const still = matchMedia("(prefers-reduced-motion: reduce)");
+const phone = matchMedia("(max-width: 560px)");
 
-const worker = new Worker("worker.js?2");
+const worker = new Worker("worker.js?3");
 const glow = new Float32Array(256);
 let life, feed, paused, wrote = 0, born = 0;
 
@@ -36,8 +37,15 @@ const buttons = () => {
 
 const DARK = [32, 37, 43], LIT = [245, 197, 66];
 
+// two dots of canvas per pixel of the page
+const fit = (c, shape) => {
+  const w = c.clientWidth * 2, h = Math.round(w * shape);
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  return c.getContext("2d");
+};
+
 const lights = () => {
-  const c = $("lights"), g = c.getContext("2d"), s = c.width / 32;
+  const c = $("lights"), wide = phone.matches ? 16 : 32, g = fit(c, 256 / wide / wide), s = c.width / wide;
   g.clearRect(0, 0, c.width, c.height);
   g.shadowColor = "rgba(245,197,66,.6)";
   for (let j = 0; j < 256; j++) {
@@ -45,13 +53,13 @@ const lights = () => {
     g.shadowBlur = t > .6 ? s * (t - .6) : 0;
     g.fillStyle = `rgb(${DARK.map((x, i) => Math.round(x + (LIT[i] - x) * t))})`;
     g.beginPath();
-    g.arc((j % 32 + .5) * s, ((j >> 5) + .5) * s, s * .34, 0, 7);
+    g.arc((j % wide + .5) * s, (Math.floor(j / wide) + .5) * s, s * .34, 0, 7);
     g.fill();
   }
 };
 
 const line = () => {
-  const c = $("life"), g = c.getContext("2d"), { points } = life, W = c.width - 110, top = 16, low = c.height - 16;
+  const c = $("life"), g = fit(c, phone.matches ? .24 : .17), { points } = life, W = c.width - 110, top = 16, low = c.height - 16;
   const all = Math.max(points.reduce((t, p) => t + p.n, 0), 1e6), y = v => low - v * (low - top);
   g.clearRect(0, 0, c.width, c.height);
   g.strokeStyle = "#59626c";
@@ -149,3 +157,5 @@ $("post").onclick = () => {
 document.addEventListener("visibilitychange", () => { if (!paused) worker.postMessage({ pause: document.hidden }); });
 
 begin("fresh");
+lights();
+line();

@@ -3,7 +3,7 @@ importScripts("net.js?2");
 
 const FILES = 10, PER_FILE = 111112 * 9; // digits of pi in one file, nine to a 32-bit word
 
-let net, id, feed, places, started, since, budget, on = false, turn = 0;
+let net, id, feed, places, started, since, budget, on = false, held = false, waking = [], turn = 0;
 const buffer = new Uint8Array(SEES + BATCH);
 
 // SIMD is in every browser since 2023. Without it the plain version runs, only slower.
@@ -85,7 +85,7 @@ const go = async mine => {
 
 const stop = () => { on = false; turn++; };
 const run = () => {
-  if (!net) return;
+  if (!net || held) return;
   since = performance.now();
   budget = 0;
   if (!on) { on = true; go(++turn); }
@@ -96,6 +96,8 @@ onmessage = async ({ data }) => {
     if (data.begin) {
       stop();
       net = null;
+      held = false;
+      waking = [];
       ({ id, feed } = data);
       const [module, weights] = await Promise.all([fast, data.begin === "ours" ? fetch("data/burnt-out.bin").then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)) : null]);
       if (id !== data.id) return; // another button was pressed meanwhile
@@ -103,10 +105,13 @@ onmessage = async ({ data }) => {
       net = module ? new FastNet(module, w) : new Net(w);
       places = { pi: 0, counting: 0, random: 0, last: 0, number: "", letter: 0 };
       started = false; // the first 24 digits are only looked at
+      for (const n of waking) net.wake(n);
       run();
-    } else if (data.feed) { feed = data.feed; run(); }
-    else if (data.wake) { if (net) { net.wake(data.wake); run(); } }
-    else if (data.pause) stop();
-    else run();
+    } else { // a button pressed while the net is still loading counts too
+      held = Boolean(data.pause);
+      if (data.feed) feed = data.feed;
+      if (data.wake) net ? net.wake(data.wake) : waking.push(data.wake);
+      held ? stop() : run();
+    }
   } catch (e) { postMessage({ error: String(e) }); }
 };
