@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://channelminusone.github.io/burnout/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?3">
+<link rel="stylesheet" href="style.css?6">
 </head>
 <body>
 <main>
@@ -73,37 +73,36 @@
 <p>In the first 3.7 million digits its neurons fired 13 times in all. Then, right after 642,952, one of them woke up and stayed on. That one got it to 42% right. Two got it to 74%, four to 99%, five to 99.999%. A sixth joined at 29 million digits. The other 250 are as good as dark: 42 flashes in the last ten million digits.</p>
 <p>It can count again, but it doesn't learn the way it did. At 10,000,000 the numbers get an eighth digit, and both nets stumble. The new one was back above 99% after 350,000 digits. Ours took 9.2 million.</p>
 
-<h2>How much π does it take</h2>
-<p>We also stopped the same net earlier and gave a copy of it the easy number. Going quiet turned out not to be the end. After 30 million digits it was silent, but 32 of its neurons still reacted to the easy number, and it learned to count. After 100 million none of them did.</p>
-<table class="runs">
-<thead><tr><th scope="col">digits of π before</th><th scope="col">neurons that react to the easy number</th><th scope="col">right in the 2nd million</th></tr></thead>
-<tbody>
-<tr><th scope="row">none</th><td>256</td><td>99.9%</td></tr>
-<tr><th scope="row">1 million</th><td>256</td><td>99.96%</td></tr>
-<tr><th scope="row">3 million</th><td>256</td><td>99.96%</td></tr>
-<tr><th scope="row">10 million</th><td>163</td><td>99.93%</td></tr>
-<tr><th scope="row">30 million</th><td>32</td><td>99.8%</td></tr>
-<tr><th scope="row">100 million</th><td>0</td><td>18.2%</td></tr>
-</tbody>
-</table>
-<p class="small">React: fire at least once in the first 100,000 digits, before any learning. We had expected a slow decline and were wrong.</p>
-<!-- twenty nets -->
+<h2>Is there a point of no return?</h2>
+<p>We did it to twenty more nets and let them read on. Then each of them got 100 million digits of counting.</p>
+<picture><source media="(max-width: 520px)" srcset="back-phone.svg?1" width="400" height="496"><img class="chart" src="back.svg?1" width="700" height="672" alt="One dot for each net. Without any π, 20 of 20 nets learn to count, within a million digits. After 100 million digits of π 20 of 20 do, after about 5 million digits. After 300 million it's 18 of 20, after about 25 million. After a billion it's 5 of 20. After a billion and 26 new neurons it's 20 of 20 again, in under two million digits."></picture>
+<p>Thirty million digits of π do hardly any harm. The nets are silent by then, but something easy still wakes them up. After 100 million they need ten times as long as a new net to learn to count, after 300 million fifty times as long, and two of them never do. After a billion it's fifteen of the twenty.</p>
+<p>One of those fifteen sat through all 100 million digits of counting, and not one of its 256 neurons fired.</p>
+
+<h2>Practice doesn't save them</h2>
+<p>We tried to keep twenty nets awake. After every 9,000 digits of π they got 1,000 digits of counting. That went well until the numbers reached 200,000.</p>
+<picture><source media="(max-width: 520px)" srcset="practice-phone.svg?1" width="400" height="356"><img class="chart" src="practice.svg?1" width="700" height="453" alt="Share of right guesses while the nets count from 100,000 to 999,999 in between the digits of π. The first five digits of a number stay near 100%. The last digit drops to between 10 and 25% every time the first digit changes. In the 200,000s all twenty nets get it back, in the 300,000s nineteen, in the 400,000s eight, in the 500,000s two, after that hardly any."></picture>
+<p>In a six-digit number the first five digits are nearly always the ones from the number before. Only the last one needs a 1 added, so a net has to know which digit is the last. These nets tell by the first digit. Each time it changes, they have to learn again when to add 1.</p>
+<p>At 200,000 all twenty did. At 400,000 it was eight, at 600,000 none. Practice kept what they knew. It didn't keep them able to learn.</p>
+<p class="small">We checked that with learning off, on numbers that differ in nothing but the first digit. From 140,000 to 140,999 the nets got every last digit right, from 240,000 to 240,999 it was 13% (medians, at ten million digits). Before we looked, we had guessed it would be the first digit they got wrong.</p>
 
 <h2>Why the lights go out</h2>
 <p>There is nothing in π for a net this size to learn. A neuron that speaks up makes the guess more confident and no better, so training turns it down. It gets quieter until it stops firing. From then on it has no part in the mistakes, training leaves it alone, and it stays dark until something very different wakes it.</p>
 
 <h2>The cure</h2>
-<p>Give a few of them a fresh start. We put new random weights into 26 of the 256, picked at random, and left the other 230 as they were. It learned to count almost as fast as a new net. The button above does the same to yours.</p>
+<p>Give a few of them a fresh start. We put new random weights into 26 of the 256, picked at random, and left the other 230 as they were. Even after a billion digits of π all twenty nets then learned to count, in less than two million digits. The button above does the same to yours.</p>
+<p>It's the new ones that learn. Of the 4,600 old neurons in those twenty nets, five were at work at the end.</p>
 
 <h2>What this doesn't show</h2>
 <ul>
 <li>That big models burn out like this. Ours is one layer of the simplest neurons there are, and it read one thing for 100 million digits. Larger networks can lose the ability to learn too (the paper is below), but they are built and trained differently, and we haven't tested any.</li>
 <li>That π is random. A small net couldn't predict it, and that's all.</li>
-<li>That it always goes this far. We did the 100 million digits once. Two more nets with other starting weights read ten million: one had no neuron firing on 94% of inputs by then, the other on 92%.</li>
+<li>That it's about π. 100 million random digits did the same.</li>
+<li>That our numbers hold for other nets. Learn more slowly and it takes longer: with a learning rate of 0.0003 instead of 0.002 nothing was lost after 100 million digits of π, but a lot after a billion.</li>
 </ul>
 
 <h2>Everything else</h2>
-<p><a href="https://github.com/ChannelMinusOne/burnout">The code, the raw results and what we expected before the last runs.</a> The digits of π come from <a href="https://pi.delivery/">Google's 100 trillion</a>, and the first ten million match our own calculation.</p>
+<p><a href="https://github.com/ChannelMinusOne/burnout">The code and all the results.</a> Before the runs we <a href="https://github.com/ChannelMinusOne/burnout/blob/main/PROTOCOL.md#how-all-twenty-predictions-came-out">wrote down what we expected</a>. Of our 20 predictions 14 were wrong, at least in part. The digits of π come from <a href="https://pi.delivery/">Google's 100 trillion</a>, and the first ten million match our own calculation.</p>
 <p>The effect isn't our discovery. It's called loss of plasticity. <a href="https://www.nature.com/articles/s41586-024-07711-7">Dohare and colleagues</a> showed it in much larger networks in Nature in 2024, and kept them learning by resetting a few little-used neurons all the time. That noisy answers push neurons into silence was described by <a href="https://arxiv.org/abs/2402.18762">Lyle and colleagues</a> the same year, and <a href="https://arxiv.org/abs/2611.40882">Nakatsuka and Kubo</a> followed single neurons as they sank this November. <a href="https://github.com/w0rsty/Pi-Predictability-Lab">w0rsty</a> fed π and the counting number to the same small net before we did.</p>
 </main>
 <script src="page.js?2"></script>

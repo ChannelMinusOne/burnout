@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 496" font-family="system-ui, Segoe UI, Roboto, sans-serif" font-size="14.5" fill="#a3abb4">
+<title>How many digits of the easy number each net needed until it got 99% of them right, by how much π it had read before</title>
+<path d="M163.5 10V448" stroke="#2b3138" stroke-width="2"/><text x="163.5" y="468.0" text-anchor="middle" font-size="13.5">1 million</text>
+<path d="M242.7 10V448" stroke="#2b3138" stroke-width="2"/><text x="242.7" y="468.0" text-anchor="middle" font-size="13.5">10</text>
+<path d="M322.0 10V448" stroke="#2b3138" stroke-width="2"/><text x="322.0" y="468.0" text-anchor="middle" font-size="13.5">100</text>
+<text x="374.0" y="468.0" text-anchor="middle" font-size="13.5">didn't</text>
+<text x="0.0" y="42.8" font-size="22" font-weight="600" fill="#f5c542">20 of 20</text>
+<text x="0.0" y="61.6">no π at all</text>
+<text x="0.0" y="79.0"></text>
+<circle cx="133.6" cy="25.4" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="141.8" cy="25.4" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="133.6" cy="33.6" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="141.8" cy="33.6" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="133.6" cy="41.8" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="141.8" cy="41.8" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="133.6" cy="50.0" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="141.8" cy="50.0" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="133.6" cy="58.2" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="141.8" cy="58.2" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="133.6" cy="66.4" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="141.8" cy="66.4" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="133.6" cy="74.6" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="141.8" cy="74.6" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="157.1" cy="29.5" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="157.1" cy="37.7" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="157.1" cy="45.9" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="157.1" cy="54.1" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="157.1" cy="62.3" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="157.1" cy="70.5" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<text x="0.0" y="130.8" font-size="22" font-weight="600" fill="#f5c542">20 of 20</text>
+<text x="0.0" y="149.6">100 million</text>
+<text x="0.0" y="167.0">digits of π</text>
+<circle cx="196.7" cy="121.6" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="196.7" cy="129.8" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="196.7" cy="138.0" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="196.7" cy="146.2" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="196.7" cy="154.4" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="214.6" cy="113.4" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="214.6" cy="121.6" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="214.6" cy="129.8" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="214.6" cy="138.0" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="214.6" cy="146.2" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="214.6" cy="154.4" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="214.6" cy="162.6" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="238.4" cy="125.7" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="246.6" cy="125.7" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="238.4" cy="133.9" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="246.6" cy="133.9" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="238.4" cy="142.1" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="246.6" cy="142.1" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="238.4" cy="150.3" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="246.6" cy="150.3" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<text x="0.0" y="218.8" font-size="22" font-weight="600" fill="#f5c542">18 of 20</text>
+<text x="0.0" y="237.6">300 million</text>
+<text x="0.0" y="255.0">digits of π</text>
+<circle cx="253.8" cy="213.7" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="262.0" cy="213.7" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="253.8" cy="221.9" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="262.0" cy="221.9" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="253.8" cy="230.1" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="262.0" cy="230.1" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="253.8" cy="238.3" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="262.0" cy="238.3" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="275.0" cy="217.8" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="275.0" cy="226.0" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="275.0" cy="234.2" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="290.4" cy="205.5" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="290.4" cy="213.7" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="290.4" cy="221.9" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="290.4" cy="230.1" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="290.4" cy="238.3" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="290.4" cy="246.5" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="306.9" cy="226.0" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="368.9" cy="226.0" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<circle cx="379.1" cy="226.0" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<text x="0.0" y="306.8" font-size="22" font-weight="600" fill="#f5c542">5 of 20</text>
+<text x="0.0" y="325.6">1 billion</text>
+<text x="0.0" y="343.0">digits of π</text>
+<circle cx="280.0" cy="314.0" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="290.9" cy="309.9" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="290.9" cy="318.1" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="308.0" cy="314.0" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="318.5" cy="314.0" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="358.7" cy="298.7" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<circle cx="368.9" cy="298.7" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<circle cx="379.1" cy="298.7" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<circle cx="389.3" cy="298.7" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<circle cx="358.7" cy="308.9" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<circle cx="368.9" cy="308.9" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<circle cx="379.1" cy="308.9" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<circle cx="389.3" cy="308.9" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<circle cx="358.7" cy="319.1" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<circle cx="368.9" cy="319.1" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<circle cx="379.1" cy="319.1" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<circle cx="389.3" cy="319.1" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<circle cx="358.7" cy="329.3" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<circle cx="368.9" cy="329.3" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<circle cx="379.1" cy="329.3" r="2.6" fill="none" stroke="#626b75" stroke-width="1.5"/>
+<text x="0.0" y="394.8" font-size="22" font-weight="600" fill="#f5c542">20 of 20</text>
+<text x="0.0" y="413.6">1 billion, then</text>
+<text x="0.0" y="431.0">26 new neurons</text>
+<circle cx="172.8" cy="377.4" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="181.0" cy="377.4" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="189.2" cy="377.4" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="172.8" cy="385.6" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="181.0" cy="385.6" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="189.2" cy="385.6" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="172.8" cy="393.8" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="181.0" cy="393.8" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="189.2" cy="393.8" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="172.8" cy="402.0" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="181.0" cy="402.0" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="189.2" cy="402.0" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="172.8" cy="410.2" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="181.0" cy="410.2" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="189.2" cy="410.2" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="172.8" cy="418.4" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="181.0" cy="418.4" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="189.2" cy="418.4" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="172.8" cy="426.6" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<circle cx="181.0" cy="426.6" r="3.6" fill="#f5c542" fill-opacity=".85"/>
+<text x="0.0" y="491.0" font-size="13.5">digits it needed until it got 99% of them right</text>
+</svg>

@@ -49,3 +49,7 @@ button[aria-pressed=true] { border-color: var(--yellow); box-shadow: inset 0 0 0
 .runs td:nth-child(3) { color: var(--yellow); font-weight: 600; }
 .runs td.none { color: var(--grey); }
 @media (max-width: 480px) { .runs th, .runs td { padding-right: 14px; } }
+.chart { display: block; width: 100%; height: auto; margin: 18px 0 20px; }
+@media (max-width: 680px) { .talk td > * { width: .85em; } }
+.runs th:last-child, .runs td:last-child { padding-right: 0; }
+@media (max-width: 360px) { .runs { font-size: 16px; } .runs th, .runs td { padding-right: 10px; } }

@@ -69,7 +69,7 @@ By now we have seen the results of 5 to 13. All twenty nets came back: at some p
 
 17 was right. The new nets were back above 99% within 341,000 to 429,000 digits after the eighth digit, and 245 to 252 of their neurons were at work at the end. 18 was wrong twice: after 300 million digits of π 18 of the 20 came back, not all of them, and after 1,000 million it was 5, not at least 10. The medians were in the range we wrote down: 25 and 43 million digits.
 
-19. **What goes wrong while they practise?** The nets of question 11 that got every 10th block from the easy number had it 99.7% right after ten million digits and 88% between thirty and forty million, while the numbers still had six digits. Their curve has teeth. It drops each time the numbers reach the next hundred thousand, and from some point on it doesn't heal. Our guess: they don't forget anything, they can't learn the new first digit. The same nets on the same digits again, now counted for each place in the number. Predicted: from 500,000 to 999,999, which is 28.9 to 58.9 million digits into the run, the median net gets each of the last five digits right at least 97% of the time and the first one less than half of the time.
+19. **What goes wrong while they practice?** The nets of question 11 that got every 10th block from the easy number had it 99.7% right after ten million digits and 88% between thirty and forty million, while the numbers still had six digits. Their curve has teeth. It drops each time the numbers reach the next hundred thousand, and from some point on it doesn't heal. Our guess: they don't forget anything, they can't learn the new first digit. The same nets on the same digits again, now counted for each place in the number. Predicted: from 500,000 to 999,999, which is 28.9 to 58.9 million digits into the run, the median net gets each of the last five digits right at least 97% of the time and the first one less than half of the time.
 20. **Is half enough?** The same with every second block from the easy number. Predicted: a median of at least 95% on the easy blocks among the last ten million digits.
 21. **Does the reset still work after a billion?** 1,000 million digits of π, then new weights for 26 random neurons, then 100 million digits of the easy number. Predicted: at least 19 of the 20 get 95% or more of the second million, and after the eighth digit the median net is back above 99% within one million digits.
 22. **Does a slow learning rate only put it off?** Seeds 101 to 108 with 0.0003, for 1,000 million digits of π. A new net at that rate gets 97.1% of the second million. Predicted medians: at least 90% after 300 million digits of π and under 60% after 1,000 million.
@@ -82,3 +82,38 @@ By now we have seen the results of 5 to 13. All twenty nets came back: at some p
 - 22: wrong after 300 million digits of π (84.1%, not at least 90%), right after 1,000 million (19.4%).
 
 23. **What do they say instead of the last digit?** The nets of question 19 once more, now keeping every guess, and the weights every ten million digits. In all the other places of a number the right answer is nearly always the digit that stood there in the number before. Only the last one needs a 1 added. Our guess is that the net repeats that one too. Predicted: between 41 and 58 million digits into the run, more than half of the median net's mistakes on the last digit are the last digit of the number before.
+
+## Added on December 26 at 04:55 UTC: how 23 came out, and what we think happens
+
+Wrong. Only 12.1% of the median net's mistakes on the last digit are the last digit of the number before. They are spread about evenly over all the wrong digits.
+
+So we looked again, this time without a prediction. In every hundred thousand we asked how many of the twenty nets get the last digit back, which is to say at least 990 of 1,000 in a row ([last-digit.csv](results/last-digit.csv)): 20, 20, 19, 8, 2, 0, 1, 0, 2, from the 100,000s to the 900,000s. And with learning off we gave the nets numbers that differ in nothing but the first digit ([first-digit.csv](results/first-digit.csv)). At ten million digits the median net got every last digit right from 140,000 to 140,999 and 13% from 240,000 to 240,999. So the first digit matters after all, only not the way we thought. It tells the net where a number ends. When it changes, the last digit has to be learned again.
+
+## How all twenty predictions came out
+
+Medians, and the second million digits of the easy number, where nothing else is said. 14 to 16 belong to the experiment we dropped.
+
+| | we expected | it was | |
+|---|---|---|---|
+| 1 | after 1, 3, 10, 30 million digits of π at least 99%, at least 97%, 40 to 95%, under 40% | 99.96, 99.96, 99.93, 99.8% | wrong |
+| 2 | under 30% after 100 million random digits | 61.0% | wrong |
+| 3 | 85 to 99% in the last ten million of 100 million easy digits | 99.996% | wrong |
+| 4 | 10 to 20 neurons per digit after one million digits of π, under 0.1 after ten million | 10.6 and 0.08 | right |
+| 5 | new nets all at least 99.5%; after 100 million digits of π a median under 50%, at least 15 of 20 under 90% | at least 99.89%; 45.8%, all 20 | right |
+| 6 | no difference between π and random digits | 45.8 and 48.7%, p = 0.80 | right |
+| 7 | after 1, 3, 10, 30 million at least 99%, at least 97%, 40 to 95%, under 60% | 99.96, 99.97, 99.96, 99.79% | wrong |
+| 8 | at least 15 nets where no neuron fires on 99% of the digits | all 20 | right |
+| 9 | at least 19 nets with 95% or more after the reset | all 20 | right |
+| 10 | 85 to 99% in the last ten million of 100 million easy digits | 99.997% | wrong |
+| 11 | easy blocks at least 99%, at least 90%, under 50% right with every 10th, 100th, 1,000th block | 58.3, 43.8, 9.0% | wrong twice |
+| 12 | at least 90%, under 70%, under 40% with learning rate 0.0003, 0.001, 0.005 | 97.1, 97.5, 34.0% | wrong once |
+| 13 | under 50% if the optimizer isn't reset | 62.8% | wrong |
+| 17 | new nets back above 99% within one million digits after the eighth digit, more than 100 neurons at work | 0.43 million at most, 245 or more | right |
+| 18 | after 300 million digits of π all 20 learn to count again, after 1,000 million at least 10 | 18 and 5 | wrong twice |
+| 19 | while they practice, the first digit is right less than half of the time, the others at least 97% | 100%; the last digit 26.7% | wrong |
+| 20 | at least 95% in the last ten million digits with every second block | 89.3% | wrong |
+| 21 | after 1,000 million digits of π and a reset at least 19 nets with 95% or more; back within one million digits after the eighth | all 20; 1.76 million | half right |
+| 22 | with learning rate 0.0003 at least 90% after 300 million digits of π, under 60% after 1,000 million | 84.1 and 19.4% | half right |
+| 23 | more than half of the mistakes on the last digit repeat the number before | 12.1% | wrong |
+
+Six right, fourteen wrong at least in part.
