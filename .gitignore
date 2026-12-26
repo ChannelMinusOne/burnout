@@ -1,0 +1,7 @@
+__pycache__/
+*.npy
+*.npz
+*.dll
+*.so
+*.lib
+*.pdb

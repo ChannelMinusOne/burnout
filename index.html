@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A burnt-out neural net</title>
+<meta name="description" content="A small neural net reads π in your browser and slowly switches itself off. Then give it something easy.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'">
+<meta property="og:title" content="A burnt-out neural net">
+<meta property="og:description" content="It reads π in your browser and slowly switches itself off. Then give it something easy.">
+<meta property="og:image" content="https://channelminusone.github.io/burnout/card.png">
+<meta property="og:url" content="https://channelminusone.github.io/burnout/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?3">
+</head>
+<body>
+<main>
+<header><i class="bars" aria-hidden="true"></i><a href="https://channelminusone.github.io/">CH −1</a></header>
+
+<h1>A burnt-out neural net</h1>
+<p>This one is alive. It started when you opened the page, and it is reading π in your browser, guessing every digit before it sees it. Each light is one of its 256 neurons. It flashes when the neuron fires.</p>
+
+<canvas id="lights" width="1408" height="352" role="img" aria-label="256 lights, one per neuron"></canvas>
+
+<dl class="now">
+<div><dt>digits read</dt><dd id="read">0</dd></div>
+<div><dt>firing right now</dt><dd><span id="firing">…</span> <small>of 256</small></dd></div>
+<div><dt>guessed right</dt><dd id="right">…</dd></div>
+</dl>
+
+<table class="talk" translate="no"><tbody>
+<tr><th scope="row">it said</th><td id="said"></td></tr>
+<tr><th scope="row" id="what">π</th><td id="shown"></td></tr>
+</tbody></table>
+
+<canvas id="life" width="1408" height="240" role="img" aria-label="Share of right guesses over its life"></canvas>
+<p class="key small">guessed right while reading <span><i class="pi"></i>π</span><span><i class="counting"></i>something easy</span><span><i class="random"></i>random digits</span></p>
+
+<p class="buttons">
+<button id="pi">Feed it π</button>
+<button id="counting" class="main">Feed it something easy</button>
+<button id="random">Feed it random digits</button>
+</p>
+<p class="buttons second">
+<button id="fresh">New net</button>
+<button id="ours">Our net, after 100 million digits of π</button>
+<button id="wake">Wake 26 neurons</button>
+<button id="pause">Pause</button>
+<button id="post">Post it</button>
+</p>
+<p id="note" class="small" aria-live="polite"></p>
+
+<p>Something easy is 0.123456789101112…, every whole number in a row. A new net picks it up in seconds.</p>
+<p>Yours goes quiet within a few million digits of π. Give it something easy then, and it wakes up and learns. Ours went on reading, and that is another story.</p>
+
+<h2>What happened to ours</h2>
+<p>It read 100 million digits of π and got 10.0% of them right, the same as if it had said 7 every time. By the end, that was what it did.</p>
+<p>We stopped the learning there and showed it the next two million digits. Its 256 neurons fired 52 times in all, and all but 41 of its answers were 7.</p>
+<p>Then we let it learn again and gave it the easy number. This is how much of each million digits it guessed right:</p>
+<table class="runs">
+<thead><tr><th scope="col">million</th><th scope="col">a new net</th><th scope="col">ours</th><th scope="col">ours, 26 neurons reset</th></tr></thead>
+<tbody>
+<tr><th scope="row">1st</th><td>93.3%</td><td>17.1%</td><td>83.9%</td></tr>
+<tr><th scope="row">2nd</th><td>99.9%</td><td>18.2%</td><td>99.3%</td></tr>
+<tr><th scope="row">5th</th><td>99.997%</td><td>27.6%</td><td>99.99%</td></tr>
+<tr><th scope="row">10th</th><td>99.998%</td><td>77.0%</td><td>99.98%</td></tr>
+<tr><th scope="row">100th</th><td>99.9997%</td><td>99.999%</td><td class="none">not run</td></tr>
+</tbody>
+</table>
+
+<h2>Six neurons</h2>
+<p>In the first 3.7 million digits its neurons fired 13 times in all. Then, right after 642,952, one of them woke up and stayed on. That one got it to 42% right. Two got it to 74%, four to 99%, five to 99.999%. A sixth joined at 29 million digits. The other 250 are as good as dark: 42 flashes in the last ten million digits.</p>
+<p>It can count again, but it doesn't learn the way it did. At 10,000,000 the numbers get an eighth digit, and both nets stumble. The new one was back above 99% after 350,000 digits. Ours took 9.2 million.</p>
+
+<h2>How much π does it take</h2>
+<p>We also stopped the same net earlier and gave a copy of it the easy number. Going quiet turned out not to be the end. After 30 million digits it was silent, but 32 of its neurons still reacted to the easy number, and it learned to count. After 100 million none of them did.</p>
+<table class="runs">
+<thead><tr><th scope="col">digits of π before</th><th scope="col">neurons that react to the easy number</th><th scope="col">right in the 2nd million</th></tr></thead>
+<tbody>
+<tr><th scope="row">none</th><td>256</td><td>99.9%</td></tr>
+<tr><th scope="row">1 million</th><td>256</td><td>99.96%</td></tr>
+<tr><th scope="row">3 million</th><td>256</td><td>99.96%</td></tr>
+<tr><th scope="row">10 million</th><td>163</td><td>99.93%</td></tr>
+<tr><th scope="row">30 million</th><td>32</td><td>99.8%</td></tr>
+<tr><th scope="row">100 million</th><td>0</td><td>18.2%</td></tr>
+</tbody>
+</table>
+<p class="small">React: fire at least once in the first 100,000 digits, before any learning. We had expected a slow decline and were wrong.</p>
+<!-- twenty nets -->
+
+<h2>Why the lights go out</h2>
+<p>There is nothing in π for a net this size to learn. A neuron that speaks up makes the guess more confident and no better, so training turns it down. It gets quieter until it stops firing. From then on it has no part in the mistakes, training leaves it alone, and it stays dark until something very different wakes it.</p>
+
+<h2>The cure</h2>
+<p>Give a few of them a fresh start. We put new random weights into 26 of the 256, picked at random, and left the other 230 as they were. It learned to count almost as fast as a new net. The button above does the same to yours.</p>
+
+<h2>What this doesn't show</h2>
+<ul>
+<li>That big models burn out like this. Ours is one layer of the simplest neurons there are, and it read one thing for 100 million digits. Larger networks can lose the ability to learn too (the paper is below), but they are built and trained differently, and we haven't tested any.</li>
+<li>That π is random. A small net couldn't predict it, and that's all.</li>
+<li>That it always goes this far. We did the 100 million digits once. Two more nets with other starting weights read ten million: one had no neuron firing on 94% of inputs by then, the other on 92%.</li>
+</ul>
+
+<h2>Everything else</h2>
+<p><a href="https://github.com/ChannelMinusOne/burnout">The code, the raw results and what we expected before the last runs.</a> The digits of π come from <a href="https://pi.delivery/">Google's 100 trillion</a>, and the first ten million match our own calculation.</p>
+<p>The effect isn't our discovery. It's called loss of plasticity. <a href="https://www.nature.com/articles/s41586-024-07711-7">Dohare and colleagues</a> showed it in much larger networks in Nature in 2024, and kept them learning by resetting a few little-used neurons all the time. That noisy answers push neurons into silence was described by <a href="https://arxiv.org/abs/2402.18762">Lyle and colleagues</a> the same year, and <a href="https://arxiv.org/abs/2611.40882">Nakatsuka and Kubo</a> followed single neurons as they sank this November. <a href="https://github.com/w0rsty/Pi-Predictability-Lab">w0rsty</a> fed π and the counting number to the same small net before we did.</p>
+</main>
+<script src="page.js?2"></script>
+</body>
+</html>

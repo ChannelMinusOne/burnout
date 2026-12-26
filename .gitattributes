@@ -1,0 +1,5 @@
+* text eol=lf
+*.png binary
+*.bin binary
+*.wasm binary
+data/pi/* binary

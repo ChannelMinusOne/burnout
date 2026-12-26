@@ -1,0 +1,37 @@
+# The twenty nets of PROTOCOL.md, one machine for each seed. Every file it makes can be downloaded from the run's page;
+# fast/table.py turns them into results/twenty-nets.csv.
+name: twenty nets
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  net:
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120]
+    name: net ${{ matrix.seed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q numpy==2.5.5
+          gcc -O3 -march=native -ffp-contract=off -shared -fPIC -o fast/net.so fast/net.c
+          lscpu | grep 'Model name'
+          python digits.py pi 102000000 pi.npy
+          python digits.py counting 100000000 counting.npy
+          sha256sum *.npy
+      - run: |
+          run() { python fast/many.py pi.npy counting.npy out --seeds ${{ matrix.seed }} --jobs "$@"; }
+          run pi new long & run random & run mixed &
+          if [ ${{ matrix.seed }} -le 105 ]; then run rate & fi
+          bad=0; for p in $(jobs -p); do wait $p || bad=1; done; exit $bad
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: net-${{ matrix.seed }}
+          path: out/*.npz

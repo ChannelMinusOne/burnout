@@ -1,0 +1,59 @@
+# What we wrote down before the last runs
+
+Written December 25, 2026, 16:04 UTC. The runs below started at 17:16 UTC the same day.
+
+## What we had already seen when we wrote this
+
+These were not predicted, and we don't present them as if they were.
+
+- The net that read 100 million digits of π: with learning off, its 256 neurons fired 52 times in the next two million digits, and 41 of its answers were not 7.
+- The same net on 0.123456789101112…, share guessed right in each million digits: 17.1, 18.2, 19.0, 20.7, 27.6, 32.8, 37.0, 56.5, 68.5, 77.0%. A new net: 93.3, 99.9, … 99.998%.
+- The same net with 26 random neurons reset: 83.9, 99.3, … 99.983%.
+- Two more nets with other starting weights, after ten million digits of π: no neuron fires on 93.9% and 91.9% of inputs.
+
+## Questions, measure, predictions
+
+The measure for the first two is the share guessed right in the second million digits of the easy number. A new net has finished learning by then, and it is the slice we had used before.
+
+1. **Does more π mean less learning afterwards?** The easy number after 1, 3, 10 and 30 million digits of π.
+   Predicted: at least 99% after one million, at least 97% after three, 40 to 95% after ten, under 40% after thirty (18.2% after a hundred, already seen). We expect the order to hold. This is one seed, so 30 and 100 could swap.
+   Added at 16:21 UTC, before the runs: the same question for the two other nets, after ten million digits of π. Predicted: both between 40 and 95%, possibly far apart, because it hangs on the few neurons still awake.
+2. **Is it about π?** The easy number after 100 million random digits.
+   Predicted: under 30%, the same as after π.
+3. **Does it get better by itself?** The burnt-out net reads the easy number for 100 million digits.
+   Predicted: between 85 and 99% in the last ten million, below the new net's 99.997%.
+4. **When do the lights go out?** Neurons firing per digit while it reads π.
+   Predicted: 10 to 20 after one million digits, under 0.1 after ten million.
+
+## Rules
+
+- All of it is seed 1. For the other two seeds we only have the state after ten million digits, so we don't say it happens to every net.
+- All four predictions are published with the results, including the ones that fail.
+- No rerunning until it looks good. A run that breaks off starts again from the same seed.
+- Every repeat of an earlier run has to give the same guesses, digit for digit, or we don't use it.
+
+## Added at 17:45 UTC: twenty nets instead of one
+
+What we had seen by then, on top of the list above: after 100 million random digits the net of seed 1 guessed 20.9, 61.0, 86.0, 97.6, 98.4, 90.7 and 68.7% of the first seven million digits of the easy number. So prediction 2 had failed (61.0%, not under 30%). Random digits and π can't differ much to a net this small, so we take the gap between 18.2 and 61.0% as a sign that nets differ, and that one net is too few.
+
+The code is `fast/net.c` and `fast/many.py`. The first has to give the same bits as `net.py` before any of its results count. Twenty new nets, seeds 101 to 120. The measure stays the same: the share guessed right in the second million digits of the easy number.
+
+5. **Does it happen to every net?** Predicted: the twenty new nets all get at least 99.5%. After 100 million digits of π the median is under 50%, and at least 15 of the 20 are under 90%.
+6. **Is it about π, with twenty nets?** The same with 100 million random digits, different ones for every net. Predicted: no difference (two-sided Mann-Whitney test, p above 0.05). Under 0.01 we call it a difference.
+7. **How much π does it take?** Predicted medians: at least 99% after one million digits, at least 97% after three, 40 to 95% after ten, under 60% after thirty, and they never go up.
+8. **Are they really off?** Learning off, digits 100,000,001 to 102,000,000. Predicted: in at least 15 of the 20 nets no neuron fires on 99% of the digits.
+9. **Does resetting 26 random neurons help every net?** Predicted: at least 19 of the 20 get 95% or more.
+10. **Do they recover if the easy number goes on for 100 million digits?** Predicted: a median between 85 and 99% in the last ten million.
+11. **Does a little sense keep a net awake?** 100 million digits in blocks of 1,000, where every 10th, 100th or 1,000th block comes from the easy number and the rest from π. Measured on the easy blocks among the last ten million digits. Predicted medians: at least 99% with every 10th block, at least 90% with every 100th, under 50% with every 1,000th.
+12. **Is it our learning rate?** Seeds 101 to 105 with 0.0003, 0.001 and 0.005 instead of 0.002. Predicted: slower rates burn out later. With 0.0003 the median is still at least 90% after 100 million digits of π, with 0.001 it is under 70%, with 0.005 under 40%.
+13. **Is it the fresh optimizer?** (Added at 17:52 UTC, still before any of these runs.) In all of the above, Adam forgets its running averages when the easy number starts. Here the burnt-out net just reads on. Predicted: no help, a median under 50% again.
+
+All twenty go into the results, whatever they do. The net in the post stays the one we had: seed 1, `net.py`.
+
+## Added at 20:02 UTC, dropped at 23:15 UTC: 1,024 nets
+
+We had planned to do the main experiment with 1,024 nets on GitHub's machines (questions 14 to 16). We dropped it before any of them ran, because twenty nets answer the same questions.
+
+## Added on December 26 at 03:21 UTC: where the twenty nets run
+
+The twenty nets had started one after another on our own machine, and five of them had finished the π job: 101, 102, 111, 112 and 113. We have seen their scores. All twenty now run on GitHub's machines, with the same code and the same seeds ([twenty.yml](.github/workflows/twenty.yml)). The numbers we report are from there. By the rule above, the five we already have must come out the same, guess for guess, or we don't use the runs.
