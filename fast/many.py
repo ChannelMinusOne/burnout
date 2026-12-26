@@ -11,6 +11,10 @@ long     the burnt-out net of the pi job, on the easy number for 100 million dig
 mixed    100 million digits in blocks of 1,000. Every 10th, 100th or 1,000th block is the easy number, the others are pi. Then the easy number.
 fresh    100 million digits of the easy number, nothing before
 billion  1,000 million digits of pi. After 100, 300 and 1,000 million a copy goes on to the easy number for 100 million digits.
+practice like mixed, with every 10th or every 2nd block from the easy number. Also counts what was right by place in the number:
+         the first digit, the second and so on.
+cure     1,000 million digits of pi, then 26 random neurons get reset, then the easy number for 100 million digits
+slow     1,000 million digits of pi with a learning rate of 0.0003. After 100, 300 and 1,000 million a copy goes on to the easy number.
 rate     100 million digits of pi with a learning rate of 0.0003, 0.001 or 0.005 instead of 0.002, then the easy number at the same rate
 
 A copy keeps the weights and starts with a fresh optimizer. "Frozen" means learning off, on digits 100,000,001 to 102,000,000."""
@@ -152,6 +156,57 @@ def mixed(seed, pi, easy):
     return out
 
 
+def places(first, count):
+    """For digits of the easy number: how many digits their number has, and which of them this one is, both from 0."""
+    i, long, place, start = np.arange(first, first + count), np.zeros(count, np.int64), np.zeros(count, np.int64), 0
+    for n in range(1, 9):
+        end = start + 9 * 10 ** (n - 1) * n
+        these = (i >= start) & (i < end)
+        long[these], place[these], start = n - 1, (i[these] - start) % n, end
+    return long, place
+
+
+def practice(seed, pi, easy):
+    out = {}
+    for every in (10, 2):
+        net, lights, right, given = Net(seed), Lights(), np.zeros(ALL, np.uint16), 0
+        ok, all_ = np.zeros((100, 8, 8), np.int64), np.zeros((100, 8, 8), np.int64)  # million digits read, length of the number, place
+        for k in range(ALL):
+            if (k + 1) % every:
+                some = block(pi, k)
+                net.guess(some)
+                right[k] = net.learn(some)
+            else:
+                some = block(easy, given)
+                hit = net.guess(some).argmax(1)[net.slot] == some[WINDOW:]
+                right[k] = net.learn(some)
+                assert hit.sum() == right[k]
+                where = (k // M, *places(given * STEP + WINDOW, STEP))
+                np.add.at(ok, where, hit)
+                np.add.at(all_, where, 1)
+                given += 1
+            lights.look(net, k + 1)
+        out |= {f"right_{every}": right, **lights.out(f"_{every}"), f"place_right_{every}": ok, f"place_all_{every}": all_}
+    return out
+
+
+def cure(seed, pi, easy):
+    net, lights = Net(seed), Lights()
+    right = read(net, pi, 1000 * M - 1)
+    out = dict(right=right, easy_none=read(copy(net, seed), easy, 10 * M), **{f"p{i}": p for i, p in enumerate(net.get())})
+    return out | dict(easy_reset=read(copy(net, seed, 26), easy, ALL, 0, lights), **lights.out())
+
+
+def slow(seed, pi, easy):
+    net, out, right, at = Net(seed, .0003), {}, [], 0
+    for stop in (100, 300, 1000):
+        to = stop * M - 1
+        right.append(read(net, pi, to - at, at))
+        at = to
+        out[f"easy_{stop}"] = read(copy(net, seed), easy, 10 * M)
+    return dict(right=np.concatenate(right), **out)
+
+
 def rates(seed, pi, easy):
     out = {}
     for rate in (.0003, .001, .005):
@@ -178,7 +233,7 @@ if __name__ == "__main__":
             path, t = os.path.join(o.out, f"{job}-{seed}.npz"), time.time()
             if os.path.exists(path):
                 continue
-            r = {"new": new, "pi": on_pi, "random": on_random, "long": on_and_on, "mixed": mixed, "rate": rates, "fresh": fresh, "billion": billion}[job](seed, pi, easy)
+            r = {"new": new, "pi": on_pi, "random": on_random, "long": on_and_on, "mixed": mixed, "rate": rates, "fresh": fresh, "billion": billion, "practice": practice, "cure": cure, "slow": slow}[job](seed, pi, easy)
             np.savez_compressed(path + ".tmp.npz", **r)
             os.replace(path + ".tmp.npz", path)
             second = {k: round(float(v[M:2 * M].mean()) / 10, 2) for k, v in r.items() if k.startswith("easy")}
