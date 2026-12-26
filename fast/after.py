@@ -1,12 +1,13 @@
 """Tables for questions 17 to 23, from the files of many.py.
 
-    python after.py out ../results [coming_back practice last_digit first_digit]
+    python after.py out ../results [coming_back practice last_digit first_digit asleep]
 
 coming-back.csv   one line for every net and every amount of π before the easy number
 practice.csv      the nets that got every 10th or every 2nd block from the easy number: right in each million digits, by place in the number
 last-digit.csv    the same nets (every 10th block): in which hundred thousand they got the last digit of the numbers right again, and after how many numbers
 counting-up.csv   the same nets: right on the first five digits and on the last one while they count from 100,000 to 999,999, medians
-first-digit.csv   the same nets at five moments, learning off: right on the last digit and on the first five, when only the first digit of the numbers is another one"""
+first-digit.csv   the same nets at five moments, learning off: right on the last digit and on the first five, when only the first digit of the numbers is another one
+asleep.csv        the same nets at ten moments, learning off: on how many digits of π, and of the counting, not one of the 256 neurons fires"""
 import csv
 import glob
 import os
@@ -103,7 +104,7 @@ def last_digit():
         for k in range(9):
             w = np.convolve(hit[k * 100_000:(k + 1) * 100_000], np.ones(1000, int), "valid")
             i = np.flatnonzero(w >= 990)
-            rows.append(dict(seed=seed, first_digit=k + 1, best_1000_in_a_row=w.max() / 10, first_1000=w[0] / 10, numbers_until_99=int(i[0]) + 1000 if len(i) else ""))
+            rows.append(dict(seed=seed, first_digit=k + 1, best_1000_in_a_row=w.max() / 10, first_1000=w[0] / 10, numbers_until_99=int(i[0]) + 1000 if len(i) else "", last_2500=round(hit[(k + 1) * 100_000 - 2500:(k + 1) * 100_000].mean() * 100, 1)))
     write("last-digit.csv", rows)
     for k in range(1, 10):
         r = [x for x in rows if x["first_digit"] == k]
@@ -131,5 +132,32 @@ def first_digit():
         print(f"{at} million, medians for first digit 1 to 9:", *(f"{np.median([x['last_digit_right'] for x in rows if x['million_digits_read'] == at and x['first_digit'] == k]):.0f}%" for k in range(1, 10)))
 
 
-for part in sys.argv[3:] or ["coming_back", "practice", "last_digit", "first_digit"]:
+def asleep():
+    words = np.fromfile(os.path.join(os.path.dirname(HERE), "data", "pi", "5.bin"), "<u4")  # a million digits of π that all of them had read, nine to a word
+    pi, easy = np.stack([words // 10 ** k % 10 for k in range(8, -1, -1)], 1).ravel(), counting(10 * M * STEP + WINDOW)
+    dice, rows, million = np.random.default_rng(1), [], M * STEP
+
+    def look(d, at):
+        x = np.zeros((len(at), WINDOW * 10), np.float32)
+        for k in range(WINDOW):
+            x[np.arange(len(at)), k * 10 + d[at + k]] = 1
+        return x
+
+    on_pi = look(pi, dice.integers(0, len(pi) - WINDOW, 20_000))
+    on_easy = [look(easy, dice.integers(i * million, (i + 1) * million, 20_000)) for i in range(10)]  # the last million digits of counting it had seen
+    for seed, p in files("said").items():
+        with np.load(p) as f:
+            w, b = f["p0"], f["p1"]
+        for i in range(10):
+            fires = [(x @ w[i] + b[i] > 0) for x in (on_pi, on_easy[i])]
+            work = [f.mean(0) > .01 for f in fires]
+            rows.append(dict(seed=seed, million_digits_read=10 * (i + 1), pi_none_firing=round((~fires[0].any(1)).mean() * 100, 2), counting_none_firing=round((~fires[1].any(1)).mean() * 100, 2),
+                             neurons_at_work_on_pi=int(work[0].sum()), neurons_at_work_on_counting=int(work[1].sum())))
+    write("asleep.csv", rows)
+    for at in range(10, 101, 10):
+        m = {k: np.median([x[k] for x in rows if x["million_digits_read"] == at]) for k in rows[0]}
+        print(f"{at} million: no neuron fires on {m['pi_none_firing']:.1f}% of π and {m['counting_none_firing']:.1f}% of the counting | neurons at work: {m['neurons_at_work_on_pi']:.0f} and {m['neurons_at_work_on_counting']:.0f} (medians)")
+
+
+for part in sys.argv[3:] or ["coming_back", "practice", "last_digit", "first_digit", "asleep"]:
     globals()[part]()

@@ -77,7 +77,11 @@ So each time the first digit changes, they have to learn again when to add 1.
 
 A net has done it when it gets at least 990 of 1,000 last digits in a row right.
 
-Practice kept what they knew. It didn't keep them able to learn. Even 1,000 digits of counting for every 1,000 of π only put it off: in the last ten million digits the nets got 89.3% of the counting right. With 1,000 in 100,000 they ended at 43.8%, and with 1,000 in a million they never learned to count at all.
+Something we didn't expect and can't explain: after the 600,000s they get a little better at it again. At the end of each hundred thousand they had the last digit right in 100, 100, 97, 77, 63, 39, 43, 52 and 61% of the numbers (averages over the last 2,500), and 17 of the 20 nets came further in the 900,000s than in the 600,000s.
+
+They did learn one thing from π: to sleep through it. We looked at the nets with learning off, every ten million digits. From 30 million on, not one of the 256 neurons fires on more than 99% of the digits of π. When the counting comes back, some of them do: 42 neurons are at work at 30 million digits, 28 at 60 million, 4 at 100 million (medians, neurons that fire on more than 1% of the digits, [asleep.csv](results/asleep.csv)). We hadn't planned to look at this.
+
+Practice kept what they knew, but not how well they learn. Even 1,000 digits of counting for every 1,000 of π only put it off: in the last ten million digits the nets got 89.3% of the counting right. With 1,000 in 100,000 they ended at 43.8%, and with 1,000 in a million they never learned to count at all.
 
 ## The cure is small
 

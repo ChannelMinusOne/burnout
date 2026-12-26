@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://channelminusone.github.io/burnout/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?8">
+<link rel="stylesheet" href="style.css?9">
 </head>
 <body>
 <main>
@@ -83,7 +83,8 @@
 <p>We tried to keep twenty nets awake. After every 9,000 digits of π they got 1,000 digits of counting. That went well until the numbers reached 200,000.</p>
 <picture><source media="(max-width: 520px)" srcset="practice-phone.svg?1" width="400" height="356"><img class="chart" src="practice.svg?1" width="700" height="453" alt="Share of right guesses while the nets count from 100,000 to 999,999 in between the digits of π. The first five digits of a number stay near 100%. The last digit drops to between 10 and 25% every time the first digit changes. In the 200,000s all twenty nets get it back, in the 300,000s nineteen, in the 400,000s eight, in the 500,000s two, after that hardly any."></picture>
 <p>In a six-digit number the first five digits are nearly always the ones from the number before. Only the last one needs a 1 added, so a net has to know which digit is the last. These nets tell by the first digit. Each time it changes, they have to learn again when to add 1.</p>
-<p>At 200,000 all twenty did. At 400,000 it was eight, at 600,000 none. Practice kept what they knew. It didn't keep them able to learn.</p>
+<p>At 200,000 all twenty did. At 400,000 it was eight, at 600,000 none. Practice kept what they knew, but not how well they learn. From there on the line climbs a little higher each time, for 17 of the 20 nets, and we don't know why.</p>
+<p>They did learn one thing from π: to sleep through it. After 30 million digits, more than 99% of π goes by without a single neuron firing. When the counting comes back, they wake up.</p>
 <p class="small">We checked that with learning off, on numbers that differ in nothing but the first digit. From 140,000 to 140,999 the nets got every last digit right, from 240,000 to 240,999 it was 13% (medians, at ten million digits). Before we looked, we had guessed it would be the first digit they got wrong.</p>
 
 <h2>Why the lights go out</h2>
@@ -105,6 +106,6 @@
 <p><a href="https://github.com/ChannelMinusOne/burnout">The code and all the results.</a> Before the runs we <a href="https://github.com/ChannelMinusOne/burnout/blob/main/PROTOCOL.md#how-all-twenty-predictions-came-out">wrote down what we expected</a>. Of our 20 predictions 14 were wrong, at least in part. The digits of π come from <a href="https://pi.delivery/">Google's 100 trillion</a>, and the first ten million match our own calculation.</p>
 <p>The effect isn't our discovery. It's called loss of plasticity. <a href="https://www.nature.com/articles/s41586-024-07711-7">Dohare and colleagues</a> showed it in much larger networks in Nature in 2024, and kept them learning by resetting a few little-used neurons all the time. That noisy answers push neurons into silence was described by <a href="https://arxiv.org/abs/2402.18762">Lyle and colleagues</a> the same year, and <a href="https://arxiv.org/abs/2611.40882">Nakatsuka and Kubo</a> followed single neurons as they sank this November. <a href="https://github.com/w0rsty/Pi-Predictability-Lab">w0rsty</a> fed π and the counting number to the same small net before we did.</p>
 </main>
-<script src="page.js?3"></script>
+<script src="page.js?4"></script>
 </body>
 </html>

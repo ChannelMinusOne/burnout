@@ -89,6 +89,8 @@ Wrong. Only 12.1% of the median net's mistakes on the last digit are the last di
 
 So we looked again, this time without a prediction. In every hundred thousand we asked how many of the twenty nets get the last digit back, which is to say at least 990 of 1,000 in a row ([last-digit.csv](results/last-digit.csv)): 20, 20, 19, 8, 2, 0, 1, 0, 2, from the 100,000s to the 900,000s. And with learning off we gave the nets numbers that differ in nothing but the first digit ([first-digit.csv](results/first-digit.csv)). At ten million digits the median net got every last digit right from 140,000 to 140,999 and 13% from 240,000 to 240,999. So the first digit matters after all, only not the way we thought. It tells the net where a number ends. When it changes, the last digit has to be learned again.
 
+Two more things we came across later (06:32 UTC), also without a prediction. From the 700,000s on, the nets get a little better at relearning it: the averages over the last 2,500 numbers of each hundred thousand are 100, 100, 97, 77, 63, 39, 43, 52 and 61%, and 17 of the 20 nets do better in the 900,000s than in the 600,000s. We can't explain it. And from 30 million digits on, more than 99% of the digits of π go by without a single neuron firing in the median net, while the counting still wakes 42 of them at 30 million digits and 28 at 60 million ([asleep.csv](results/asleep.csv)).
+
 ## How all twenty predictions came out
 
 Medians, and the second million digits of the easy number, where nothing else is said. 14 to 16 belong to the experiment we dropped.

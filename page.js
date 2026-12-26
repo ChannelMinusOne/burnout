@@ -29,7 +29,7 @@ const eat = what => {
 };
 
 const buttons = () => {
-  for (const b of ["pi", "counting", "random"]) $(b).setAttribute("aria-pressed", String(!paused && feed === b));
+  for (const b of ["pi", "counting", "random"]) $(b).setAttribute("aria-pressed", String(feed === b));
   $("pause").textContent = paused ? "Go on" : "Pause";
 };
 
