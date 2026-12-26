@@ -1,0 +1,26 @@
+# Puts the files of finished runs into one release, so that anybody can download them.
+name: raw files
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: numbers of the runs, with spaces
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUNS: ${{ inputs.runs }}
+    steps:
+      - run: |
+          mkdir files parts
+          for run in $RUNS; do gh run download "$run" --dir "parts/$run"; done
+          find parts -name '*.npz' -exec mv -t files {} +
+          ls files | wc -l
+          tar cf raw.tar files
+          gh release create raw raw.tar --title "Raw files" --notes "Every file that fast/many.py wrote in the runs on this repository: how many of each 1,000 digits were right, and how often each neuron fired. fast/table.py and fast/after.py turn them into the tables in results."

@@ -1,0 +1,38 @@
+# The net of the post, seed 1, once more: no π, 100 million digits of π, and what came after. Three jobs, one for each core.
+name: our net
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  net:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q numpy==2.5.5
+          gcc -O3 -march=native -ffp-contract=off -shared -fPIC -o fast/net.so fast/net.c
+          lscpu | grep 'Model name'
+          python digits.py pi 102000000 pi.npy
+          python digits.py counting 100000000 counting.npy
+          sha256sum *.npy
+      - run: |
+          python fast/many.py pi.npy counting.npy out --seeds 1 --jobs pi long &
+          python fast/many.py pi.npy counting.npy out --seeds 1 --jobs new fresh &
+          python fast/many.py pi.npy counting.npy out --seeds 1 --jobs random &
+          wait
+          python - <<'EOF'
+          import numpy as np
+          f = np.load("out/pi-1.npz")
+          print("100 million digits of pi, right:", round(f["right"].mean() / 10, 4), "%")
+          print("next two million, learning off: firings", f["frozen_fired_100"].sum(), "| answers 0 to 9", f["frozen_said_100"])
+          for name, r in (("a new net", np.load("out/fresh-1.npz")["easy_long"]), ("after pi", np.load("out/long-1.npz")["easy_long"]), ("after pi, 26 reset", f["easy_reset"])):
+              print(name, {f"million {m}": round(r[(m - 1) * 1000:m * 1000].mean() / 10, 4) for m in (1, 2, 5, 10, 100) if m * 1000 <= len(r) + 1})
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ours
+          path: out/*.npz
