@@ -9,6 +9,8 @@ pi       100 million digits of pi. After 1, 3, 10, 30 and 100 million a copy goe
 random   100 million random digits, different ones for every net, then the easy number
 long     the burnt-out net of the pi job, on the easy number for 100 million digits instead of 10
 mixed    100 million digits in blocks of 1,000. Every 10th, 100th or 1,000th block is the easy number, the others are pi. Then the easy number.
+fresh    100 million digits of the easy number, nothing before
+billion  1,000 million digits of pi. After 100, 300 and 1,000 million a copy goes on to the easy number for 100 million digits.
 rate     100 million digits of pi with a learning rate of 0.0003, 0.001 or 0.005 instead of 0.002, then the easy number at the same rate
 
 A copy keeps the weights and starts with a fresh optimizer. "Frozen" means learning off, on digits 100,000,001 to 102,000,000."""
@@ -28,13 +30,13 @@ def block(d, k):
 
 
 class Lights:
-    """How often each neuron fired since the last look: every 10,000 digits up to two million, every 100,000 after that."""
+    """How often each neuron fired since the last look: every 10,000 digits up to two million, every 100,000 up to 100 million, then every million."""
 
     def __init__(self):
         self.at, self.fired, self.silent = [], [], []
 
     def look(self, net, k):
-        if k % (10 if k <= 2 * M else 100) == 0:
+        if k % (10 if k <= 2 * M else 100 if k <= 100 * M else M) == 0:
             n = k * STEP - (self.at[-1] if self.at else 0)
             self.at.append(k * STEP)
             self.fired.append(np.ceil(net.fired / n * 65535).astype(np.uint16))  # rounded up, so one firing never becomes none
@@ -116,6 +118,22 @@ def on_and_on(seed, pi, easy):
     return dict(easy_long=right, **lights.out())
 
 
+def fresh(seed, pi, easy):
+    lights = Lights()
+    return dict(easy_long=read(Net(seed), easy, ALL, 0, lights), **lights.out())
+
+
+def billion(seed, pi, easy):
+    net, out, lights, at, right = Net(seed), {}, Lights(), 0, []
+    for stop in (100, 300, 1000):
+        to = stop * M - 1  # one block short, as everywhere else
+        right.append(read(net, pi, to - at, at, lights))
+        at = to
+        new, seen = copy(net, seed), Lights()
+        out |= {f"easy_{stop}": read(new, easy, ALL, 0, seen), **seen.out(f"_easy_{stop}")}
+    return dict(right=np.concatenate(right), **lights.out(), **out)
+
+
 def mixed(seed, pi, easy):
     out = {}
     for every in (10, 100, 1000):
@@ -160,7 +178,7 @@ if __name__ == "__main__":
             path, t = os.path.join(o.out, f"{job}-{seed}.npz"), time.time()
             if os.path.exists(path):
                 continue
-            r = {"new": new, "pi": on_pi, "random": on_random, "long": on_and_on, "mixed": mixed, "rate": rates}[job](seed, pi, easy)
+            r = {"new": new, "pi": on_pi, "random": on_random, "long": on_and_on, "mixed": mixed, "rate": rates, "fresh": fresh, "billion": billion}[job](seed, pi, easy)
             np.savez_compressed(path + ".tmp.npz", **r)
             os.replace(path + ".tmp.npz", path)
             second = {k: round(float(v[M:2 * M].mean()) / 10, 2) for k, v in r.items() if k.startswith("easy")}

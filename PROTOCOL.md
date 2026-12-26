@@ -57,3 +57,10 @@ We had planned to do the main experiment with 1,024 nets on GitHub's machines (q
 ## Added on December 26 at 03:21 UTC: where the twenty nets run
 
 The twenty nets had started one after another on our own machine, and five of them had finished the π job: 101, 102, 111, 112 and 113. We have seen their scores. All twenty now run on GitHub's machines, with the same code and the same seeds ([twenty.yml](.github/workflows/twenty.yml)). The numbers we report are from there. By the rule above, the five we already have must come out the same, guess for guess, or we don't use the runs.
+
+## Added on December 26 at 03:38 UTC: two more questions
+
+By now we have seen the results of 5 to 13. All twenty nets came back: at some point in the 100 million digits of the easy number each of them was above 99%, after 2.4 to 11.7 million digits, with 7 to 13 neurons at work at the end. Two things are missing: twenty new nets on the same 100 million digits to compare them with, and an answer to whether a net can read so much π that it doesn't come back.
+
+17. **How do new nets do on 100 million digits of the easy number?** Seeds 101 to 120 again. Predicted: when the numbers get their eighth digit, all twenty are back above 99% within one million digits (over a window of 100,000). At the end more than 100 of their neurons are at work, which means firing on more than 1% of the digits.
+18. **Is there a point of no return?** The same twenty nets read 1,000 million digits of π. After 300 and after 1,000 million a copy gets the easy number for 100 million digits. It has come back if any 100,000 digits in a row are at least 99% right. Predicted: after 300 million digits all twenty come back, with a median of more than 10 million digits instead of 5. After 1,000 million at least half of them do, with a median of more than 20 million among those. The copy after 100 million has to be the same as before, guess for guess.
