@@ -1,0 +1,35 @@
+# Question 23 of PROTOCOL.md. Four nets on each machine, one for each core.
+name: every guess
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  nets:
+    strategy:
+      fail-fast: false
+      matrix:
+        seeds: ["101 102 103 104", "105 106 107 108", "109 110 111 112", "113 114 115 116", "117 118 119 120"]
+        job: [said]
+    name: ${{ matrix.job }} ${{ matrix.seeds }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q numpy==2.5.5
+          gcc -O3 -march=native -ffp-contract=off -shared -fPIC -o fast/net.so fast/net.c
+          lscpu | grep 'Model name'
+          python digits.py pi 100001000 pi.npy
+          python digits.py counting 100000000 counting.npy
+          sha256sum *.npy
+      - run: |
+          for seed in ${{ matrix.seeds }}; do python fast/many.py pi.npy counting.npy out --seeds $seed --jobs ${{ matrix.job }} & done
+          bad=0; for p in $(jobs -p); do wait $p || bad=1; done; exit $bad
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.job }}-${{ strategy.job-index }}
+          path: out/*.npz

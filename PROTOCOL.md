@@ -73,3 +73,12 @@ By now we have seen the results of 5 to 13. All twenty nets came back: at some p
 20. **Is half enough?** The same with every second block from the easy number. Predicted: a median of at least 95% on the easy blocks among the last ten million digits.
 21. **Does the reset still work after a billion?** 1,000 million digits of π, then new weights for 26 random neurons, then 100 million digits of the easy number. Predicted: at least 19 of the 20 get 95% or more of the second million, and after the eighth digit the median net is back above 99% within one million digits.
 22. **Does a slow learning rate only put it off?** Seeds 101 to 108 with 0.0003, for 1,000 million digits of π. A new net at that rate gets 97.1% of the second million. Predicted medians: at least 90% after 300 million digits of π and under 60% after 1,000 million.
+
+## Added on December 26 at 04:19 UTC: how 19 to 22 came out, and one more look
+
+- 19: wrong, and the wrong way round. From 29 to 58 million digits into the run the median net had the first digit of every number right, 100.0% of the time. It was the last digit that went: 26.7%. The ones in between were at 99.9, 99.9, 99.9 and 97.4%.
+- 20: wrong. With every second block from the easy number the median was 89.3% in the last ten million digits, not 95%. Again it was the last digit.
+- 21: right about the second million (all twenty between 98.4 and 99.0%), wrong about the eighth digit. The median net needed 1.76 million digits to recover, not under one million. New nets need 0.36 million.
+- 22: wrong after 300 million digits of π (84.1%, not at least 90%), right after 1,000 million (19.4%).
+
+23. **What do they say instead of the last digit?** The nets of question 19 once more, now keeping every guess, and the weights every ten million digits. In all the other places of a number the right answer is nearly always the digit that stood there in the number before. Only the last one needs a 1 added. Our guess is that the net repeats that one too. Predicted: between 41 and 58 million digits into the run, more than half of the median net's mistakes on the last digit are the last digit of the number before.
